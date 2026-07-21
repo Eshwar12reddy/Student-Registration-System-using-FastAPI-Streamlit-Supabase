@@ -8,6 +8,10 @@ st.set_page_config(
     layout="centered"
 )
 
+# Backend URL
+BACKEND_URL = "https://student-registration-system-using.onrender.com/student"
+
+
 # Custom CSS
 st.markdown(
     """
@@ -70,7 +74,7 @@ st.markdown(
 )
 
 
-# Form Card
+# Form
 st.markdown('<div class="card">', unsafe_allow_html=True)
 
 st.subheader("📝 Enter Student Details")
@@ -121,33 +125,55 @@ if st.button("🚀 Register Student"):
             "department": department
         }
 
+        try:
 
-        response = requests.post(
-            "http://127.0.0.1:8000/student",
-            json=data
-        )
-
-
-        if response.status_code == 200:
-
-            result = response.json()
-
-            st.success(
-                "✅ Student Registered Successfully!"
+            response = requests.post(
+                BACKEND_URL,
+                json=data
             )
 
-            with st.expander("📌 View API Response"):
-                st.json(result)
+
+            if response.status_code == 200:
+
+                result = response.json()
+
+                if result.get("success"):
+
+                    st.success(
+                        "✅ Student Registered Successfully!"
+                    )
+
+                else:
+
+                    st.error(
+                        "❌ Database Error"
+                    )
+
+                with st.expander("📌 View API Response"):
+                    st.json(result)
 
 
-        else:
+            else:
+
+                st.error(
+                    f"❌ API Failed: {response.status_code}"
+                )
+
+                with st.expander("Error Details"):
+                    st.write(response.text)
+
+
+        except requests.exceptions.ConnectionError:
 
             st.error(
-                "❌ Failed to Add Student"
+                "❌ Cannot connect to backend server"
             )
 
-            with st.expander("Error Details"):
-                st.write(response.text)
+        except Exception as e:
+
+            st.error(
+                f"Error: {e}"
+            )
 
 
 # Footer
@@ -155,7 +181,7 @@ st.markdown(
     """
     <hr>
     <center>
-    Built by mani❤️
+    Built by mani ❤️
     </center>
     """,
     unsafe_allow_html=True
