@@ -3,7 +3,7 @@ from pydantic import BaseModel
 from supabase import create_client
 
 url = "https://auxfvlomzqqwmusshqol.supabase.co"
-key ="sb_publishable_uygW_66KJcN8NacWl640Ww_D2n3FPXY"
+key ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF1eGZ2bG9tenFxd211c3NocW9sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2NzQyNjAsImV4cCI6MjA5OTI1MDI2MH0.uSM9RlXHLjwi6JKnFKYaxiIvLOOVS62UIsYAWfkFlTQ"
 
 supabase = create_client(url, key)
 
