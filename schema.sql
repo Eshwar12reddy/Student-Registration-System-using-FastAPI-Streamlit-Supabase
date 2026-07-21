@@ -1,0 +1,6 @@
+CREATE TABLE students (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name TEXT NOT NULL,
+    age INT NOT NULL,
+    department TEXT NOT NULL
+);
