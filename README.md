@@ -5,13 +5,7 @@ A full-stack **Student Registration System** built using **FastAPI, Streamlit, a
 This project demonstrates how a Python frontend communicates with a Python backend API and stores data in a cloud PostgreSQL database using Supabase.
 
 ## 🚀 Live Demo
-
-### Frontend (Streamlit)
 🔗 https://student-registration-system-using-fastapi-app-supabase-gnnrijv.streamlit.app/
-
-### Backend API (FastAPI)
-🔗 https://student-registration-system-using.onrender.com
-
 
 ---
 
