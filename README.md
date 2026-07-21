@@ -1,171 +1,129 @@
 # 🎓 Student Registration System
 
-**A Full-Stack Student Registration Application built with FastAPI, Streamlit, and Supabase.**
+A full-stack **Student Registration System** built using **FastAPI, Streamlit, and Supabase**.
+
+This project demonstrates how a Python frontend communicates with a Python backend API and stores data in a cloud PostgreSQL database using Supabase.
+
+## 🚀 Live Demo
+
+### Frontend (Streamlit)
+🔗 https://student-registration-system-using-fastapi-app-supabase-gnnrijv.streamlit.app/
+
+### Backend API (FastAPI)
+🔗 https://student-registration-system-using.onrender.com
+
 
 ---
 
-## 📌 Introduction
+## 📌 Project Overview
 
-The **Student Registration System** is a lightweight full-stack application that demonstrates how to build and integrate a modern web application using Python technologies.
+The Student Registration System allows users to register student details through an interactive Streamlit interface.
 
-The project enables users to register student details through an interactive Streamlit interface. The data is processed by a FastAPI REST API, validated using Pydantic, and securely stored in a Supabase cloud database.
+The application follows a simple full-stack architecture:
 
-This project highlights backend API development, frontend integration, cloud database connectivity, and RESTful communication.
-
----
-
-## ✨ Key Features
-
-* RESTful API developed using FastAPI
-* Interactive user interface with Streamlit
-* Cloud database integration using Supabase
-* Input validation with Pydantic
-* Real-time student registration
-* JSON-based API responses
-* Simple and modular project architecture
-* Beginner-friendly and easy to extend
-
----
-
-## 🛠 Tech Stack
-
-| Technology | Description           |
-| ---------- | --------------------- |
-| Python     | Programming Language  |
-| FastAPI    | Backend API Framework |
-| Streamlit  | Frontend Framework    |
-| Supabase   | Cloud Database        |
-| Pydantic   | Data Validation       |
-| Requests   | API Communication     |
-
----
-
-## 🏗 System Workflow
-
-```text
-User
-   │
-   ▼
-Streamlit Frontend
-   │
-HTTP POST Request
-   │
-   ▼
-FastAPI Backend
-   │
-Request Validation
-   │
-   ▼
-Supabase Database
-   │
-Store Student Record
-   │
-   ▼
-JSON Response
-   │
-   ▼
-Streamlit Interface
 ```
+Streamlit Frontend
+        |
+        |
+        ↓
+FastAPI Backend API
+        |
+        |
+        ↓
+Supabase PostgreSQL Database
+```
+
+---
+
+## 🛠️ Technologies Used
+
+### Frontend
+- Python
+- Streamlit
+- Requests Library
+
+### Backend
+- FastAPI
+- Uvicorn
+- Pydantic
+
+### Database
+- Supabase PostgreSQL
+
+### Deployment
+- Streamlit Community Cloud (Frontend)
+- Render (Backend)
+
+---
+
+## ✨ Features
+
+✅ Add new student details  
+✅ REST API communication  
+✅ FastAPI backend integration  
+✅ Cloud database storage  
+✅ Real-time registration system  
+✅ Simple and user-friendly interface  
 
 ---
 
 ## 📂 Project Structure
 
-```text
-Student-Registration-System/
+```
+Student-Registration-System-using-FastAPI-Streamlit-Supabase
 │
-├── backend/
-│   └── app.py
+├── BA
+│   └── back.py              # FastAPI Backend
 │
-├── frontend/
-│   └── app.py
+├── FR
+│   └── app.py               # Streamlit Frontend
 │
-├── requirements.txt
-├── README.md
-└── .gitignore
+├── schema.sql               # Database Schema
+│
+├── requirements.txt         # Python Dependencies
+│
+├── runtime.txt              # Python Version
+│
+└── README.md
 ```
 
 ---
 
-## 🚀 Getting Started
+## 🔄 API Details
 
-### Clone the Repository
+### Add Student
 
-```bash
-git clone https://github.com/Eshwar12reddy/Student-Registration-System-using-FastAPI-Streamlit-Supabase.git
+**Endpoint**
+
+```
+POST /student
 ```
 
-### Navigate to the Project Directory
+**Backend URL**
 
-```bash
-cd Student-Registration-System-using-FastAPI-Streamlit-Supabase
+```
+https://student-registration-system-using.onrender.com/student
 ```
 
-### Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## ▶️ Running the Application
-
-### Start the FastAPI Backend
-
-```bash
-uvicorn app:app --reload
-```
-
-Backend URL:
-
-```text
-http://127.0.0.1:8000
-```
-
-API Documentation:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
----
-
-### Start the Streamlit Frontend
-
-```bash
-streamlit run app.py
-```
-
----
-
-## 📡 API Endpoint
-
-### Register Student
-
-| Method | Endpoint   | Description            |
-| ------ | ---------- | ---------------------- |
-| POST   | `/student` | Register a new student |
-
-### Sample Request
+### Request Body
 
 ```json
 {
-    "name": "John",
-    "age": 22,
+    "name": "Mani",
+    "age": 21,
     "department": "AI&DS"
 }
 ```
 
-### Sample Response
+### Response
 
 ```json
 {
     "success": true,
     "data": [
         {
-            "name": "John",
-            "age": 22,
+            "name": "Mani",
+            "age": 21,
             "department": "AI&DS"
         }
     ]
@@ -174,43 +132,117 @@ streamlit run app.py
 
 ---
 
-## 📚 Learning Outcomes
+## ⚙️ Installation and Setup
 
-This project demonstrates:
+### Clone Repository
 
-* Building REST APIs with FastAPI
-* Developing interactive web applications using Streamlit
-* Integrating Supabase as a cloud database
-* Validating user input using Pydantic
-* Sending HTTP requests between frontend and backend
-* Structuring a full-stack Python application
+```bash
+git clone https://github.com/Eshwar12reddy/Student-Registration-System-using-FastAPI-Streamlit-Supabase.git
+```
 
----
+### Navigate into Project
 
-## 🔮 Future Enhancements
-
-* Student Login & Authentication
-* Update Student Records
-* Delete Student Records
-* Search & Filter Functionality
-* Dashboard & Analytics
-* Docker Containerization
-* Cloud Deployment
-* Environment Variable Configuration
+```bash
+cd Student-Registration-System-using-FastAPI-Streamlit-Supabase
+```
 
 ---
 
-## 🤝 Contributing
+## Backend Setup (FastAPI)
 
-Contributions are welcome.
+Go to backend folder:
 
-If you'd like to improve this project, feel free to fork the repository, create a feature branch, and submit a pull request.
+```bash
+cd BA
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run FastAPI server:
+
+```bash
+uvicorn back:app --reload
+```
+
+Backend will start:
+
+```
+http://127.0.0.1:8000
+```
 
 ---
 
-## 📄 License
+## Frontend Setup (Streamlit)
 
-This project is licensed under the MIT License.
+Open another terminal:
+
+```bash
+cd FR
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run Streamlit:
+
+```bash
+streamlit run app.py
+```
+
+---
+
+## 🗄️ Database Setup
+
+Create a Supabase project.
+
+Create a table:
+
+```
+students
+```
+
+with columns:
+
+| Column | Type |
+|---|---|
+| id | bigint |
+| name | text |
+| age | integer |
+| department | text |
+
+---
+
+## 🔐 Environment Variables
+
+For security, Supabase credentials should be stored as environment variables.
+
+Example:
+
+```
+SUPABASE_URL=your_supabase_url
+
+SUPABASE_KEY=your_supabase_key
+```
+
+---
+
+## 📸 Application Preview
+
+Student Registration Form:
+
+- Enter Student Name
+- Select Age
+- Choose Department
+- Click Register Student
+
+Data will be sent through FastAPI API and stored in Supabase.
 
 ---
 
@@ -218,10 +250,18 @@ This project is licensed under the MIT License.
 
 **P. Manikanteswara Reddy**
 
-**Aspiring AI & Data Science Engineer | Python Developer | FastAPI | Streamlit | Supabase**
+AI & Data Science Student
+
+Skills:
+- Python
+- FastAPI
+- Streamlit
+- SQL
+- Supabase
+- Data Analytics
 
 ---
 
-## ⭐ Support
+## ⭐ If you like this project
 
-If you found this project useful, please consider **starring ⭐ the repository** and sharing it with others.
+Give it a ⭐ on GitHub and feel free to explore the code.
